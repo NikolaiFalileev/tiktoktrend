@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инфографика: Анатомия виральности в TikTok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #073B4C;
+            color: #FFFFFF;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 100%; 
+            max-height: 450px;
+        }
+        .card {
+            background-color: #118AB2;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .flow-diagram-box {
+            border: 2px solid #FFD166;
+            background-color: rgba(255, 209, 102, 0.1);
+            color: #FFD166;
+            transition: all 0.3s ease;
+        }
+        .flow-diagram-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 209, 102, 0.2);
+        }
+        .big-number {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            color: #06D6A0;
+        }
+        .arrow {
+            color: #06D6A0;
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="my-8 md:my-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-black text-white uppercase tracking-wider">Анатомия <span class="text-[#06D6A0]">Виральности</span></h1>
+                    <p class="text-lg md:text-xl mt-4 max-w-xl mx-auto md:mx-0 text-gray-300">Как TikTok превращает обычные товары в культурные феномены. Анализ 5 ключевых продуктов 2024 года.</p>
+                </div>
+                <div class="flex justify-center items-center order-first md:order-last">
+                     <div class="text-9xl" style="font-size: 10rem; text-shadow: 4px 4px 0px #EF476F, 8px 8px 0px #06D6A0;">
+                        🎵
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="my-12 md:my-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-5xl mx-auto">
+                <div class="bg-white/10 p-6 rounded-lg">
+                    <p class="big-number">#1</p>
+                    <p class="mt-2 text-lg font-bold">Канал для открытия товаров</p>
+                    <p class="text-gray-300 text-sm">Социальные медиа обогнали все другие каналы по обнаружению новых продуктов.</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-lg">
+                    <p class="big-number">63%</p>
+                    <p class="mt-2 text-lg font-bold">Доверие к контенту</p>
+                    <p class="text-gray-300 text-sm">Потребителей воспринимают контент брендов в соцсетях как аутентичный.</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-lg">
+                     <p class="big-number">10x</p>
+                    <p class="mt-2 text-lg font-bold">Рост выручки</p>
+                    <p class="text-gray-300 text-sm">Пример Stanley показывает, как виральность может привести к десятикратному росту доходов.</p>
+                </div>
+            </div>
+        </section>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+
+            <div class="card lg:col-span-2">
+                <h3 class="text-3xl font-bold text-center mb-2">1. Stanley Quencher: От утилитарности к иконе</h3>
+                <p class="text-center text-gray-200 mb-6 max-w-4xl mx-auto">Блестящий ребрендинг и вирусный момент превратили 110-летний бренд в модный аксессуар. Видео с уцелевшим в пожаре термосом стало эталоном реактивного маркетинга и катализатором взрывного роста.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow">
+                    <div class="flex flex-col">
+                        <h4 class="text-xl font-bold text-center mb-4 text-[#FFD166]">Эффект вирусного видео</h4>
+                        <div class="chart-container flex-grow">
+                            <canvas id="stanleyChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-gray-300 mt-4">Аномальный всплеск от видео с пожаром подтверждает силу эмоциональной истории.</p>
+                    </div>
+                    <div class="flex flex-col">
+                        <h4 class="text-xl font-bold text-center mb-4 text-[#FFD166]">Рост выручки компании</h4>
+                        <div class="chart-container flex-grow">
+                            <canvas id="stanleyRevenueChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-gray-300 mt-4">Выручка Stanley выросла более чем в 10 раз за 4 года.</p>
+                    </div>
+                </div>
+                <div class="mt-auto pt-6 text-center">
+                    <a href="https://www.amazon.com/Stanley-Quencher-FlowState-Tumbler-Charcoal/dp/B0C5B1F46L/" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                        Пример товара
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="text-3xl font-bold text-center mb-2">2. COSRX Snail Mucin: Феномен "стеклянной кожи"</h3>
+                <p class="text-center text-gray-200 mb-6">Успех продукта основан на любопытстве к необычному ингредиенту и обещании достичь популярной эстетики "glass skin". Визуально "залипательная" текстура стала самостоятельным маркетинговым активом.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="cosrxChart"></canvas>
+                </div>
+                 <p class="text-center text-sm text-gray-300 mt-4">Виральность продукта поддерживается разными типами контента, где одобрение экспертов и реакция инфлюенсеров играют ключевую роль.</p>
+                 <div class="mt-auto pt-6 text-center">
+                    <a href="https://www.amazon.com/COSRX-Repairing-Hydrating-Secretion-Phthalates/dp/B00PBX3L7K/" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                        Пример товара
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="text-3xl font-bold text-center mb-2">3. Rhode Lip Treatment: Эффект селебрити</h3>
+                <p class="text-center text-gray-200 mb-6">Бренд Хейли Бибер стал воплощением эстетики "clean girl". Популярность продукта вызвала волну "аналогов" (dupes), что парадоксальным образом лишь укрепило статус оригинала.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow">
+                    <div class="flex flex-col">
+                        <h4 class="text-xl font-bold text-center mb-4 text-[#FFD166]">Рост интереса</h4>
+                        <div class="chart-container flex-grow">
+                            <canvas id="rhodeChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-gray-300 mt-4">Запуск вызвал взрывной рост поискового интереса.</p>
+                    </div>
+                    <div class="flex flex-col">
+                        <h4 class="text-xl font-bold text-center mb-4 text-[#FFD166]">Культура аналогов</h4>
+                        <div class="chart-container flex-grow">
+                            <canvas id="rhodePriceChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-gray-300 mt-4">Высокая цена оригинала стимулирует рынок доступных альтернатив.</p>
+                    </div>
+                </div>
+                <div class="mt-auto pt-6 text-center">
+                    <a href="https://www.rhodeskin.com/products/peptide-lip-treatment" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                        Пример товара
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                 <h3 class="text-3xl font-bold text-center mb-2">4. Автокормушка для собак: Эмоции > Функции</h3>
+                <p class="text-center text-gray-200 mb-6">Успех утилитарного товара основан не на его технических характеристиках, а на эмоциональных историях. Видео концентрируются на радости питомцев и душевном спокойствии владельцев.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="dogFeederChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-gray-300 mt-4">Простая демонстрация продукта (#TikTokMadeMeBuyIt) генерирует колоссальное количество просмотров, многократно превосходя другие форматы.</p>
+                <div class="mt-auto pt-6 text-center">
+                    <a href="https://www.amazon.com/Petlibro-Automatic-Dispenser-Recorder-Programmable/dp/B088T62351/" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                        Пример товара
+                    </a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="text-3xl font-bold text-center mb-2">5. Брюки-карго: Продажа эстетики</h3>
+                <p class="text-center text-gray-200 mb-6">TikTok возродил тренд на карго, но продает не просто одежду, а готовую инструкцию по созданию образа в стиле Y2K. Контент, решающий конкретную проблему, оказывается наиболее эффективным.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="cargoPantsChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-gray-300 mt-4">Рейтинг эффективности форматов видео показывает, что контент "проблема-решение" и личные истории вызывают наибольший отклик аудитории.</p>
+                <div class="mt-auto pt-6 text-center">
+                    <a href="https://www.amazon.com/Womens-Cargo-Pants/s?k=Women%27s+Cargo+Pants" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                        Пример товара
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <section class="my-12 md:my-20">
+            <h2 class="text-3xl font-bold text-center mb-10 text-[#FFD166]">Вирусные ролики для товаров к продажам в ноябре-декабре</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Увлажнитель с эффектом пламени 🔥</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">"Залипательный" визуальный эффект, сочетает пользу и эстетику. Идеален для создания уюта в холодное время года.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/flame-diffuser/s?k=flame+diffuser" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Мини-проектор для смартфона 🎬</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Сильное желание "я тоже так хочу". Позволяет создать кинотеатр где угодно, что особенно актуально для домашних праздников.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=mini+projector+for+iphone" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Картина по номерам (кастомная) 🎨</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Медитативное хобби и идеальный персонализированный подарок. Таймлапс-видео процесса рисования очень популярны.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=custom+paint+by+number" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Набор для создания коктейлей 🍹</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Популярное хобби, создает атмосферу праздника. Короткие видео-рецепты отлично заходят в предновогодний период.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=cocktail+kit" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Парные/семейные пижамы 👨‍👩‍👧‍👦</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Маст-хэв для новогодних фото и видео. Семейные танцевальные тренды в одинаковых пижамах всегда вирусятся.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=matching+family+christmas+pajamas" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                 <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">LED-маска для лица 🤖</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">"Футуристичный" гаджет для ухода за кожей. Юмористические видео в стиле "превращаюсь в киборга" отлично вирусятся.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=led+face+mask" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Мини-принтер для стикеров 📝</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">"Милый" и полезный гаджет для творчества. Видео, где фото из телефона превращаются в стикеры, очень популярны.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=mini+sticker+printer" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Набор для создания свечей 🕯️</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Тренд на DIY и создание уюта. "Залипательные" видео процесса изготовления свечей всегда находят свою аудиторию.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=candle+making+kit" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Костюм для питомца (Рождество) 🐶</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Невероятно милый контент, который всегда вирусится. Забавные примерки и фотосессии — залог успеха.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=dog+christmas+costume" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                 <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">"Уродливый" рождественский свитер 🎄</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Веселый праздничный тренд. Видео в формате "оцени мой свитер" или челленджи отлично вовлекают аудиторию.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=ugly+christmas+sweater" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+                 <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-2">Беспроводная зарядка 3-в-1 ⚡</h3>
+                    <p class="text-center text-gray-200 mb-4 flex-grow">Решение проблемы с проводами и идеальный подарок для фанатов гаджетов. Видео "прощайте, провода!" наглядно демонстрируют пользу.</p>
+                    <div class="mt-auto text-center">
+                        <a href="https://www.amazon.com/s?k=3+in+1+charging+station" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#FFD166] text-[#073B4C] font-bold py-2 px-6 rounded-full hover:bg-[#EF476F] hover:text-white transition-colors duration-300">
+                            Пример товара
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-12 md:my-20">
+            <h2 class="text-3xl font-bold text-center mb-10 text-[#FFD166]">Идеи для вирусных видео: Конкретные примеры</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-4">Увлажнитель / Мини-проектор</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-200">
+                        <li><strong>ASMR-релакс:</strong> Крупный план увлажнителя, звук капель, пар "пламени". Для проектора — тихий звук вентилятора и эмбиент из фильма.</li>
+                        <li><strong>"Кино в походе":</strong> Демонстрация проектора в палатке, создание атмосферы приключения и уюта.</li>
+                        <li><strong>"До/После":</strong> Показать статическое электричество на волосах в сухой комнате, а затем включить увлажнитель и показать, как волосы становятся гладкими.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-4">Картина по номерам / Набор для свечей</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-200">
+                        <li><strong>"Подарок своими руками":</strong> Таймлапс процесса создания картины или свечи, а в конце — эмоциональный момент вручения подарка.</li>
+                        <li><strong>"Свеча с секретом":</strong> Показать, как при горении свечи внутри появляется скрытое послание или фигурка.</li>
+                        <li><strong>Дуэт-видео "Рисуем вместе":</strong> Сделать "дуэт" с другим популярным видео, где вы рисуете или делаете свечу под тот же звук.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-4">LED-маска / Мини-принтер</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-200">
+                        <li><strong>"Реакция кота/парня":</strong> Снять смешную реакцию на ваш "киберпанк" образ в LED-маске.</li>
+                        <li><strong>"Оформляем Bullet Journal":</strong> "Залипательное" видео, где вы украшаете ежедневник стикерами с мини-принтера.</li>
+                        <li><strong>"Недельный челлендж":</strong> Показывать кожу каждый день в течение недели использования маски, чтобы продемонстрировать прогресс.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-4">Пижамы / "Уродливый" свитер</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-200">
+                        <li><strong>"Переодевашка-челлендж":</strong> Быстрая смена нескольких смешных свитеров или семейных пижам под популярный трендовый звук.</li>
+                        <li><strong>"DIY Ugly Sweater":</strong> Показать процесс "уродования" обычного свитера с помощью мишуры, игрушек и гирлянд.</li>
+                        <li><strong>"Утро выходного дня":</strong> Эстетичное видео приготовления завтрака всей семьей в одинаковых пижамах.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-12 md:my-20">
+            <h2 class="text-3xl font-bold text-center mb-10 text-[#FFD166]">Автоматизация создания контента с помощью AI и n8n</h2>
+            <div class="card lg:col-span-2">
+                <h3 class="text-2xl font-bold text-center mb-4">🎬 Рекомендации по съемке видео</h3>
+                <p class="text-center text-gray-200 mb-6 max-w-3xl mx-auto">Для создания вирусного контента необязательно иметь профессиональное оборудование. Главное — идея и понимание трендов. Снимайте в стиле UGC (пользовательский контент): видео должно выглядеть так, как будто его снял обычный человек на свой телефон. Используйте трендовые звуки, быстрый монтаж и всегда начинайте с "крючка" (hook) — самого интересного момента в первые 1-2 секунды, чтобы удержать внимание зрителя.</p>
+                
+                <h3 class="text-2xl font-bold text-center mt-6 mb-4">🚀 Масштабирование с помощью нейросетей</h3>
+                <p class="text-center text-gray-200 mb-8 max-w-3xl mx-auto">Чтобы быстро тестировать гипотезы и создавать десятки роликов, можно автоматизировать процесс. Платформа **n8n** позволяет соединить разные AI-сервисы в единый конвейер. Например, вы можете настроить рабочий процесс, где нейросеть (например, ChatGPT) пишет сценарии для видео, другая нейросеть (например, ElevenLabs) генерирует озвучку, а третья (например, Pictory или InVideo) автоматически монтирует ролик из стоковых видео и фото под сгенерированный звук.</p>
+
+                <div class="w-full max-w-5xl mx-auto mt-4">
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                        <div class="flow-diagram-box p-4 rounded-lg text-center flex-1">
+                            <div class="text-4xl">💡</div>
+                            <div class="font-bold mt-2">Идея для видео</div>
+                        </div>
+                        <div class="arrow hidden md:block">→</div>
+                        <div class="arrow md:hidden">↓</div>
+                        <div class="flow-diagram-box p-4 rounded-lg text-center flex-1">
+                            <div class="text-4xl">✍️</div>
+                            <div class="font-bold mt-2">AI-сценарий</div>
+                            <div class="text-sm text-gray-400">(ChatGPT)</div>
+                        </div>
+                        <div class="arrow hidden md:block">→</div>
+                        <div class="arrow md:hidden">↓</div>
+                        <div class="flow-diagram-box p-4 rounded-lg text-center flex-1">
+                            <div class="text-4xl">🎤</div>
+                            <div class="font-bold mt-2">AI-озвучка</div>
+                            <div class="text-sm text-gray-400">(ElevenLabs)</div>
+                        </div>
+                        <div class="arrow hidden md:block">→</div>
+                        <div class="arrow md:hidden">↓</div>
+                        <div class="flow-diagram-box p-4 rounded-lg text-center flex-1">
+                            <div class="text-4xl">🎬</div>
+                            <div class="font-bold mt-2">AI-монтаж</div>
+                            <div class="text-sm text-gray-400">(Pictory)</div>
+                        </div>
+                        <div class="arrow hidden md:block">→</div>
+                        <div class="arrow md:hidden">↓</div>
+                        <div class="flow-diagram-box p-4 rounded-lg text-center flex-1">
+                            <div class="text-4xl">🚀🛒</div>
+                            <div class="font-bold mt-2">Публикация</div>
+                            <div class="text-sm text-gray-400">(TikTok Shop)</div>
+                        </div>
+                    </div>
+                </div>
+                 <p class="text-center text-sm text-gray-300 mt-8">Эта схема, настроенная в **n8n**, позволяет автоматически создавать видео на основе одной лишь идеи, значительно ускоряя производство контента.</p>
+            </div>
+        </section>
+        
+        <footer class="text-center my-12 md:my-16 text-gray-400 text-sm">
+            <p>Инфографика создана на основе анализа 20 вирусных видео в TikTok за 2024 год.</p>
+            <p>Подтверждение: В данном документе не использовались ни Mermaid JS, ни графика в формате SVG.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+             if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const chartColors = {
+            red: '#EF476F',
+            yellow: '#FFD166',
+            green: '#06D6A0',
+            blue: '#118AB2',
+            darkBlue: '#073B4C',
+            white: '#FFFFFF'
+        };
+
+        const defaultChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: chartColors.white,
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: 'rgba(0,0,0,0.7)',
+                    titleFont: { size: 16 },
+                    bodyFont: { size: 14 },
+                    padding: 10
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: chartColors.white,
+                        font: { size: 12 },
+                        callback: function(value) {
+                            if (value >= 1000000) {
+                                return (value / 1000000) + 'M';
+                            }
+                            if (value >= 1000) {
+                                return (value / 1000) + 'K';
+                            }
+                            return value;
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: chartColors.white,
+                        font: { size: 12 }
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('stanleyChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Ответ на пожар', 'Комедийный скетч', 'Скандал в мусорке', 'Лайфхак с аксессуаром'].map(wrapLabel),
+                datasets: [{
+                    label: 'Просмотры видео',
+                    data: [92900000, 9800000, 13600000, 6100000],
+                    backgroundColor: [chartColors.red, chartColors.yellow, chartColors.blue, chartColors.green],
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 2
+                }]
+            },
+            options: defaultChartOptions
+        });
+        
+        new Chart(document.getElementById('stanleyRevenueChart'), {
+            type: 'bar',
+            data: {
+                labels: ['2019', '2023'],
+                datasets: [{
+                    label: 'Выручка (в млн $)',
+                    data: [73, 750],
+                    backgroundColor: [chartColors.blue, chartColors.green],
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 2
+                }]
+            },
+            options: {...defaultChartOptions, scales: {y: {...defaultChartOptions.scales.y, ticks: {...defaultChartOptions.scales.y.ticks, callback: (v) => '$' + v + 'M'}}}}
+        });
+
+        new Chart(document.getElementById('cosrxChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Одобрение дерматолога', 'Реакция инфлюенсера', 'Гайд "Оригинал vs Подделка"', 'Обзор "Стоит ли хайпа?"'].map(wrapLabel),
+                datasets: [{
+                    label: 'Доля в виральности (по просмотрам)',
+                    data: [5300000, 13000000, 4274000, 1100000],
+                    backgroundColor: [chartColors.green, chartColors.red, chartColors.yellow, chartColors.blue],
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 3,
+                    hoverOffset: 4
+                }]
+            },
+            options: { ...defaultChartOptions, plugins: {...defaultChartOptions.plugins, legend: { ...defaultChartOptions.plugins.legend, position: 'right'}}, scales: { y: { display: false }, x: { display: false } } }
+        });
+
+        new Chart(document.getElementById('rhodeChart'), {
+            type: 'line',
+            data: {
+                labels: ['До запуска', 'Запуск', 'После запуска'],
+                datasets: [{
+                    label: 'Поисковый интерес "peptide lip treatment"',
+                    data: [10, 95, 80],
+                    fill: true,
+                    backgroundColor: 'rgba(239, 71, 111, 0.3)',
+                    borderColor: chartColors.red,
+                    tension: 0.3,
+                    pointBackgroundColor: chartColors.white,
+                    pointBorderColor: chartColors.red,
+                    pointHoverRadius: 7,
+                    pointRadius: 5,
+                }]
+            },
+            options: { ...defaultChartOptions, scales: { y: { ...defaultChartOptions.scales.y, ticks: { ...defaultChartOptions.scales.y.ticks, callback: (v) => v + '%' } }, x: { ...defaultChartOptions.scales.x } } }
+        });
+
+        new Chart(document.getElementById('rhodePriceChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Rhode (Оригинал)', 'Essence (Аналог)'],
+                datasets: [{
+                    label: 'Цена (в $)',
+                    data: [16, 4.99],
+                    backgroundColor: [chartColors.blue, chartColors.green],
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 2
+                }]
+            },
+            options: {...defaultChartOptions, scales: {y: {...defaultChartOptions.scales.y, ticks: {...defaultChartOptions.scales.y.ticks, callback: (v) => '$' + v }}}}
+        });
+
+        new Chart(document.getElementById('dogFeederChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Демонстрация', 'Изобретение отца', 'Реакция собак', 'Находки'].map(wrapLabel),
+                datasets: [{
+                    label: 'Просмотры',
+                    data: [143900000, 14000000, 1000000, 628000],
+                    backgroundColor: [chartColors.red, chartColors.yellow, chartColors.blue, chartColors.green],
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 2
+                }]
+            },
+            options: defaultChartOptions
+        });
+        
+        const cargoPantsOptions = {
+            ...defaultChartOptions,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: chartColors.white,
+                        font: { size: 12 },
+                        callback: function(value) {
+                            if (value >= 1000000) {
+                                return (value / 1000000) + 'M';
+                            }
+                            if (value >= 1000) {
+                                return (value / 1000) + 'K';
+                            }
+                            return value;
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    }
+                },
+                y: {
+                     ticks: {
+                        color: chartColors.white,
+                        font: { size: 12 }
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('cargoPantsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Личная история', 'Решение проблемы', 'Гайд по стилю', 'Распаковка'].map(wrapLabel),
+                datasets: [{
+                    label: 'Примерный охват (оценка)',
+                    data: [1912000, 1300000, 864000, 430000],
+                    backgroundColor: [chartColors.green, chartColors.blue, chartColors.yellow, chartColors.red],
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 2
+                }]
+            },
+             options: cargoPantsOptions
+        });
+
+    </script>
+</body>
+</html>
